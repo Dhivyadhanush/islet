@@ -33,7 +33,7 @@ enum Snapshot {
         connectivity.previewSeed(
             wifiPower: true,
             wifiConnected: true,
-            wifiAddress: "192.168.1.42",
+            wifiAddress: "192.0.2.42",
             wifiRSSI: -52,
             bluetoothPower: true,
             devices: [

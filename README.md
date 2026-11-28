@@ -135,7 +135,7 @@ volume/brightness sliders — the keyboard and Control Center already handle tho
 ### Wi-Fi
 - Turn the radio on or off with the switch.
 - The subtitle shows the interface address and signal, for example
-  `192.168.1.42 · -52 dBm`.
+  `192.0.2.42 · -52 dBm`.
 - macOS hides the SSID from apps without Location permission, so the network
   name is not shown; the address is.
 - Changes apply immediately and the pane refreshes every 5 seconds.
@@ -173,15 +173,15 @@ The Server tab talks to your **Beszel** hub. It does not shell out or run a
 generic ping.
 
 1. **Expose Beszel on your domain.** Cloudflare Zero Trust → Networks →
-   Tunnels → the tunnel that serves `dhanush-vijay.uk` → Public Hostname:
-   `beszel` / `dhanush-vijay.uk`, service `HTTP` → `172.17.0.1:8090`.
+   Tunnels → the tunnel that serves `example.com` → Public Hostname:
+   `beszel` / `example.com`, service `HTTP` → `172.17.0.1:8090`.
 2. **Create a read-only Beszel user** in Beszel → Settings → Users (role
    `readonly`).
 3. **Optional Access.** Add a self-hosted Cloudflare Access application for
-   `beszel.dhanush-vijay.uk` with your email/OTP policy. For the island, create
+   `beszel.example.com` with your email/OTP policy. For the island, create
    an Access **service token** and add a Service Auth policy.
 4. **Configure the island.** Settings → Server (Beszel): hub URL
-   `https://beszel.dhanush-vijay.uk`, read-only email/password, and the Access
+   `https://beszel.example.com`, read-only email/password, and the Access
    Client ID/Secret if Access is on. Save & Test.
 5. The tab lists every system the account can see. In the screenshot, `Server1`
    and `Raspberry Pi` are separate rows; the Pi row includes `wlan0 ↓/↑` from
@@ -190,13 +190,13 @@ generic ping.
 For a local test before the domain is ready:
 
 ```bash
-ssh -N -L 8090:127.0.0.1:8090 -J pi@100.117.187.32 server1@192.168.1.22
+ssh -N -L 8090:127.0.0.1:8090 -J pi@<tailscale-ip> server1@<server-lan-ip>
 ```
 
 Then use `http://127.0.0.1:8090` in Settings. The CLI can verify credentials:
 
 ```bash
-BESZEL_URL=https://beszel.dhanush-vijay.uk \
+BESZEL_URL=https://beszel.example.com \
 BESZEL_EMAIL=you@example.com \
 BESZEL_PASSWORD='…' \
 ./build/islet.app/Contents/MacOS/islet --beszel-test
@@ -210,13 +210,13 @@ To configure the installed app without opening Settings, use
 in the process list or your shell history:
 
 ```bash
-BESZEL_URL=https://beszel.dhanush-vijay.uk \
+BESZEL_URL=https://beszel.example.com \
 BESZEL_EMAIL=you@example.com \
 BESZEL_PASSWORD='…' \
 ./build/islet.app/Contents/MacOS/islet --beszel-save
 
 printf '%s' '…' | ./build/islet.app/Contents/MacOS/islet --beszel-save \
-  --beszel-url https://beszel.dhanush-vijay.uk \
+  --beszel-url https://beszel.example.com \
   --beszel-email you@example.com \
   --beszel-password-stdin
 ```
@@ -243,7 +243,7 @@ service:
 | Binary | `/usr/bin/beszel-agent` |
 | Service | `beszel-agent.service` (enabled) |
 | Config | `/etc/beszel-agent.conf` |
-| Hub | `HUB_URL=http://192.168.1.22:8090` |
+| Hub | `HUB_URL=http://<server-lan-ip>:8090` |
 | Auth | `KEY` (hub public key) + `TOKEN` (system fingerprint token) |
 
 The hub shows the Pi as its own system; the island lists it under Server1 with

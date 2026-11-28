@@ -193,7 +193,7 @@ island.
 - Added `--beszel-test` with `BESZEL_URL`, `BESZEL_EMAIL`, `BESZEL_PASSWORD`,
   `CF_ACCESS_CLIENT_ID`, `CF_ACCESS_CLIENT_SECRET`.
 - Added `NSAllowsLocalNetworking` to Info.plist for the SSH tunnel / LAN test.
-- Domain path: add `beszel.dhanush-vijay.uk` → `http://172.17.0.1:8090` in the
+- Domain path: add `beszel.example.com` → `http://172.17.0.1:8090` in the
   Cloudflare Tunnel, create a read-only Beszel user, optionally add Cloudflare
   Access + a service token, then fill in Settings → Server.
 - Version 0.5.0.
@@ -204,7 +204,7 @@ needs the read-only Beszel user.
 
 ### Live configuration (7 Nov 2026)
 
-- The domain `https://beszel.dhanush-vijay.uk` is live and returns the Beszel UI.
+- The domain `https://beszel.example.com` is live and returns the Beszel UI.
 - The installed app was configured through `--beszel-save` (0.5.1 helper); the
   hub URL and account are in UserDefaults, the password is in Keychain.
 - `--diagnose` reports `server online`; the Beszel client reports
@@ -220,7 +220,7 @@ and add network details.
 - Installed Beszel agent 0.21.1 for armv7 on `Rasberry` (Raspbian 13) from the
   `.deb`; systemd service `beszel-agent.service` is enabled.
 - Config `/etc/beszel-agent.conf` (0600): `KEY` (hub public key),
-  `HUB_URL=http://192.168.1.22:8090`, `TOKEN` (per-system fingerprint token).
+  `HUB_URL=http://<server-lan-ip>:8090`, `TOKEN` (per-system fingerprint token).
 - Created the `Raspberry Pi` system + `fingerprints` token through the admin
   API. The agent connects to the hub over WebSocket and also exposes its SSH
   server on 45876.

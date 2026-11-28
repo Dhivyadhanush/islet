@@ -116,7 +116,7 @@ MAKE_DMG=1 ./build.sh                       # build/islet-<version>.dmg
     `--beszel-save` writes the same config headlessly; it creates the 0600
     credentials file and can be run from any copy of the app.
     The Pi runs the armv7 agent as `beszel-agent.service`, configured in
-    `/etc/beszel-agent.conf` with `KEY`, `HUB_URL=http://192.168.1.22:8090` and
+    `/etc/beszel-agent.conf` with `KEY`, `HUB_URL=http://<server-lan-ip>:8090` and
     the per-system `TOKEN` from the `fingerprints` collection. Server metric
     visibility is controlled by `Defaults.serverCPU/RAM/Disk/Network` and the
     Settings → Server metrics checkboxes; `ServerPane` reads them via
