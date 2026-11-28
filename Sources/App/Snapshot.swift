@@ -200,7 +200,7 @@ enum Snapshot {
                 id: "sample-pi",
                 name: "Raspberry Pi",
                 hostname: "Rasberry",
-                host: "192.168.1.19",
+                host: "192.0.2.19",
                 status: "up",
                 cpuPercent: 7,
                 memoryPercent: 31,

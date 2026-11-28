@@ -76,7 +76,7 @@ struct PureLogicTests {
             "http IPv6 loopback is allowed"
         )
         check(
-            rejection("http://192.168.1.20:8090") == .insecureHTTP,
+            rejection("http://192.0.2.20:8090") == .insecureHTTP,
             "http LAN hub is rejected"
         )
         check(
