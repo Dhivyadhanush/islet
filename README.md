@@ -73,11 +73,11 @@ brew install --cask islet
 
 On the first launch, right-click **islet** in Applications and choose
 **Open**. The app is ad-hoc signed, so macOS will not accept a double-click
-until you approve it once. If macOS still blocks it, run:
+until you approve it once. Alternatively, opt out of quarantine explicitly at
+install time:
 
 ```bash
-sudo xattr -dr com.apple.quarantine /Applications/islet.app
-open /Applications/islet.app
+brew install --cask --no-quarantine islet
 ```
 
 Upgrading from the old **lost_Island** cask (pre-1.0)? Remove it once, then

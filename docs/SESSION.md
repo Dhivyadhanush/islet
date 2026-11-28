@@ -83,8 +83,8 @@ it. Screen Recording permission is not needed.
 ## Known state
 
 - App version: 0.2.0, bundle id `dev.dhanuz.islet`.
-- Ad-hoc signed; Gatekeeper may require
-  `xattr -dr com.apple.quarantine /Applications/Islet.app`.
+- Ad-hoc signed; Gatekeeper requires a one-time approval, or install with
+  `brew install --cask --no-quarantine islet`.
 - Daily network totals accumulate while Islet runs.
 - Brightness targets the built-in display.
 - Calendar access is requested only when the user taps **Connect**.
