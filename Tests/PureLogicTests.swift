@@ -30,6 +30,67 @@ struct PureLogicTests {
         check(ScreenTimeFormat.compact(59) == "1m", "short durations round up to a minute")
         check(ScreenTimeFormat.compact(3_600) == "1h 00m", "compact hour duration")
 
+        // MARK: Beszel URL validation
+
+        func urlString(_ raw: String) -> String? {
+            (try? BeszelURL.normalizedBase(raw))?.absoluteString
+        }
+
+        func rejection(_ raw: String) -> BeszelURLError? {
+            do {
+                _ = try BeszelURL.normalizedBase(raw)
+                return nil
+            } catch let error as BeszelURLError {
+                return error
+            } catch {
+                return nil
+            }
+        }
+
+        check(
+            urlString("https://hub.example.com") == "https://hub.example.com",
+            "https hub is accepted"
+        )
+        check(
+            urlString("hub.example.com") == "https://hub.example.com",
+            "bare host defaults to https"
+        )
+        check(
+            urlString("  hub.example.com/  ") == "https://hub.example.com",
+            "trailing slash is stripped"
+        )
+        check(
+            urlString("http://localhost:8090") == "http://localhost:8090",
+            "http localhost is allowed"
+        )
+        check(
+            urlString("http://127.0.0.1:8090") == "http://127.0.0.1:8090",
+            "http 127.0.0.1 is allowed"
+        )
+        check(
+            urlString("http://127.8.9.10:8090/") == "http://127.8.9.10:8090",
+            "http 127.0.0.0/8 is allowed"
+        )
+        check(
+            urlString("http://[::1]:8090") == "http://[::1]:8090",
+            "http IPv6 loopback is allowed"
+        )
+        check(
+            rejection("http://192.168.1.20:8090") == .insecureHTTP,
+            "http LAN hub is rejected"
+        )
+        check(
+            rejection("http://beszel.example.com") == .insecureHTTP,
+            "http public hub is rejected"
+        )
+        check(
+            rejection("http://127.0.0.1.evil.example") == .insecureHTTP,
+            "lookalike loopback name is not treated as loopback"
+        )
+        check(rejection("ftp://hub.example.com") == .invalidURL, "non-HTTP scheme is rejected")
+        check(rejection("file:///etc/passwd") == .invalidURL, "file URL is rejected")
+        check(rejection("   ") == .invalidURL, "empty hub is rejected")
+
         // MARK: Beszel parsing
 
         let system: [String: Any] = [

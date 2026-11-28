@@ -11,6 +11,7 @@ struct BeszelConfig: Equatable {
 enum BeszelError: LocalizedError {
     case notConfigured
     case invalidURL
+    case insecureHTTP
     case authFailed(String)
     case requestFailed(Int, String)
     case noSystems
@@ -22,6 +23,11 @@ enum BeszelError: LocalizedError {
             return "Server monitoring is not configured."
         case .invalidURL:
             return "The hub URL is not valid."
+        case .insecureHTTP:
+            return "The hub URL uses plain HTTP. Beszel sends your password and "
+                + "Cloudflare Access client secret with every request, so HTTP is "
+                + "only allowed for this Mac (localhost or 127.0.0.1). "
+                + "Change the hub URL to HTTPS."
         case .authFailed(let message):
             return "Beszel login failed. \(message)"
         case .requestFailed(let code, let message):
@@ -189,14 +195,13 @@ final class BeszelClient {
     }
 
     private func normalizedBase(_ raw: String) throws -> URL {
-        var text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        if !text.contains("://") { text = "https://\(text)" }
-        while text.hasSuffix("/") { text.removeLast() }
-        guard let url = URL(string: text),
-              let scheme = url.scheme?.lowercased(),
-              scheme == "http" || scheme == "https"
-        else { throw BeszelError.invalidURL }
-        return url
+        do {
+            return try BeszelURL.normalizedBase(raw)
+        } catch let error as BeszelURLError where error == .insecureHTTP {
+            throw BeszelError.insecureHTTP
+        } catch {
+            throw BeszelError.invalidURL
+        }
     }
 
     private func errorMessage(_ data: Data) -> String {
